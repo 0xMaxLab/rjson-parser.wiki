@@ -1,35 +1,21 @@
 # Welcome!
 
 `RichJSON` is a powerful extension of the JSON format, \
-designed to make your game data highly modular and modifiable on the fly.
-
-> [!NOTE] 
-> RichJSON is **not MIT Licensed** and **not Freeware**.\
-> A `raptor Pro` License is required.
+designed to make your JSON data highly modular and more compressed.
 
 ## Key Features
 * RichJSON does not violate any JSON format conventions,  
 which means it can still be read by any standard JSON parser or editor.  
 * What makes RichJSON special compared to normal JSON files is its **modularity**, achieved through features such as:
-  * referencing JSON objects/files/folders and GameMaker assets/globals
-  * inheriting JSON objects/files/folders
-  * calling GameMaker constructor functions 
-  * implementing raptor interfaces
-  * using nested string interpolations
-* But that’s not all! RichJSON also provides a variety of commands, enabling advanced GameMaker and raptor functionality, such as:
-  * finding game objects (gml `with` command)
-  * choose a value randomly (gml `choose` function)
-  * defining colors (gml constants, rgb, bgr, hsv and scribble colors)
-  * coping of JSON objects/files/folders
-  * merging folders to one single JSON object
-  * referencing scriptor scripts as callback functions
-  * defining Collage sprite sheets
-  * defining raptor UI trees
+  * referencing JSON objects/files/folders/envs
+  * inheriting JSON objects/files/folders/envs
+  * nested string interpolations
+  * commands
 * And if that weren’t enough, you can also create **custom modules** to implement new commands for your specific use cases.  
-And yes, there *will* be use cases... we promise!
+And yes, there *will* be use cases... I promise!
 
 > [!NOTE]
-> In this documentation, the term **JSON object** is used interchangeably with **GameMaker struct**.    
+> In this documentation, the term **JSON object** is used interchangeably with **struct**.    
 > From now on, we’ll simply use **struct** since it’s shorter and clearer.
 
 ## How does it look like?
@@ -70,8 +56,7 @@ var struct = file_read_struct(<filepath>);
 And of course you do not have to name your member "reference_of_data" in order to use the command `#ref`.
 Member names are only relevant for path declarations.
 
-Start by understanding [[Command Categories]].
-
 Yours,\
-Hawk aka Max\
-_Coldrock Games_
+Maximilian
+
+## PS: Start by understanding [[Command Categories]].
