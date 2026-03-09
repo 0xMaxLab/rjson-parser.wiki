@@ -1,8 +1,6 @@
 ## Getting started
 * [[Home]]
 * [[Configuration]]
-* [[Demo Video]]
-* [[Best Practices]]
 ## Technical Concepts
 * [[Command Categories]]
 * [[Command Batching]]
