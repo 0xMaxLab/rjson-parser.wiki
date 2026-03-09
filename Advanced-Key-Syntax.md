@@ -25,7 +25,7 @@ Let me give you some examples:
 ## Examples
 ### Before Apply
 > [!IMPORTANT]
-> If you want to know what `$clone` does, check out this [[$clone|page]].
+> If you want to know what `$clone` does, check out this [[page|$clone]].
 
 ```JS
 function Coord2() constructor {
