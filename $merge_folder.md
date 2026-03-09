@@ -67,4 +67,4 @@ but instead of referencing individual structs or arrays, it merges **all files c
 
 ---
 
-### Author’s Recommendation: next read [[$func]]
+### Author’s Recommendation: next read [[$copy]]
