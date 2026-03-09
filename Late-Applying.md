@@ -81,7 +81,7 @@ var spider3 = instance_create(20, 60, Spider, init_data);
 ```
 ### After Normal Apply
 > [!NOTE]
-> [[$self]] and [[$invoke]] are late apply commands
+> [[$this]] and [[$invoke]] are late apply commands
 ```JS
 // somewhere in gml code:
 var init_data = file_read_struct("monsters/spider.json");
