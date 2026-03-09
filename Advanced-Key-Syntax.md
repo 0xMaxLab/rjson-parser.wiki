@@ -3,7 +3,7 @@ Let us summarize all **JSON key features**:
 
 ### 1. [[Key Command|Command Categories]]
 A simple RichJSON command that takes a struct as input: \
-`"#<command_name>:key": { ...params... }`
+`"$<command_name>:key": { ...params... }`
 
 ### 2. [[Constructor]]
 The Constructor called and joined with the given struct: \
@@ -13,12 +13,8 @@ The Constructor called and joined with the given struct: \
 ### 3. [[Inheritance]]
 Inheritance is basically a concatenation of RichJSON commands.  
 They are joined from left to right, and finally the given struct is joined as well: \
-`{ "key::#ref:path/to/struct, #file:path/to/file, ... <commands>": { ... } }`
+`{ "key::$ref:path/to/struct, $file:path/to/file, ... <commands>": { ... } }`
 
-### 4. [[Interface]]
-Interfaces allow you to implement multiple interfaces at once, applied from left to right:   \
-**normal:** `{ "key;MyInterface1, MyInterface2, ... <interfaces>": { ... } }` \
-**late:** `{ "key;;MyInterface1, MyInterface2, ... <interfaces>": { ... } }`
 
 ## Using Features Together
 ### And now what?
@@ -29,7 +25,7 @@ Let me give you some examples:
 ## Examples
 ### Before Apply
 > [!IMPORTANT]
-> If you want to know what `#twin` does, check out this [[page|#twin]].
+> If you want to know what `$clone` does, check out this [[page|$twin]].
 
 ```JS
 function Coord2() constructor {
@@ -58,11 +54,11 @@ function ILoggable() constructor {
          "y": 10
      },
 
-     "#twin:example1=Coord2": {
+     "$twin:example1=Coord2": {
          "x": 20,
          "y": 20
      },
-     "#twin:example2=Coord2::some_struct": {
+     "$twin:example2=Coord2::some_struct": {
          "x": 20
      },
      "example3=Coord2::some_struct;ILoggable": {
@@ -72,19 +68,19 @@ function ILoggable() constructor {
 ```
 ### After Apply
 > [!NOTE]
-> No late applyment features were used here, except for the [[#twin]] command.
+> No late applyment features were used here, except for the [[$twin]] command.
 ```JS
 {
      "some_struct": {
          "y": 10
      },
 
-     "example1": { // "#twin:example1=Coord2"
+     "example1": { // "$twin:example1=Coord2"
          "x": 20,
          "y": 20,
          "length_xy": function() { return sqrt(sqr(x) + sqr(y)); }
      },
-     "example2": { // "#twin:example2=Coord2::some_struct"
+     "example2": { // "$twin:example2=Coord2::some_struct"
          "x": 20,
          "y": 10,
          "length_xy": function() { return sqrt(sqr(x) + sqr(y)); }

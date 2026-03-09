@@ -4,8 +4,8 @@ Although this feature is very specific and not often used in practice, it still 
 In particular, it provides opportunities for **RichJson modules**.
 
 ## Syntax
-**member:** `{ "key": "#first#second#third:<params>" }` \
-**key:** `"#first#second#third:key": { ... }`
+**member:** `{ "key": "$first$second$third:<params>" }` \
+**key:** `"$first$second$third:key": { ... }`
 > [!NOTE]
 > The commands are executed in order, each using the result of the previous command (if available)
 
@@ -17,7 +17,7 @@ function do_something() {
 }
 
 {
-    "text": "#func#invoke:do_something"
+    "text": "$func$invoke:do_something"
 }
 ```
 ### After Applyment

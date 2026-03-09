@@ -1,9 +1,9 @@
 ## Description
-The `#merge_folder`command works very similar to the [[#join]] command,  
+The `$merge_folder`command works very similar to the [[$merge]] command,  
 but instead of referencing individual structs or arrays, it merges **all files contained in a referenced folder** into a single struct.
 
 ## Syntax
-**mem:** `{ "key": "#merge_folder:<path>" }` \
+**mem:** `{ "key": "$merge_folder:<path>" }` \
 **key:** _no implementation_
 ### Param(s)
 **path:** Define which folder is going to be merged like 'path/to/folder'.
@@ -21,7 +21,7 @@ but instead of referencing individual structs or arrays, it merges **all files c
 }
 // - skin.json
 {
-    "sprite_index": "#asset:sprNormalSpiderIdle",
+    "sprite_index": "$asset:sprNormalSpiderIdle",
     "image_xscale": 0.8,
     "image_yscale": 0.8
 }
@@ -38,7 +38,7 @@ but instead of referencing individual structs or arrays, it merges **all files c
 
 // And here is the master file that merges the folder:
 { // <-- root
-    "normal_spider": "#merge_folder:monsters/normal_spider",
+    "normal_spider": "$merge_folder:monsters/normal_spider",
 }
 ```
 ### After Apply
@@ -48,7 +48,7 @@ but instead of referencing individual structs or arrays, it merges **all files c
 
 ```JS
 {
-    "normal_spider": {                                  // "#merge_folder:monsters/normal_spider"
+    "normal_spider": {                                  // "$merge_folder:monsters/normal_spider"
         "name": "=lg/path/to/name",
         "aggro_range": 50,
         "sprite_index": _sprite id_,
@@ -67,4 +67,4 @@ but instead of referencing individual structs or arrays, it merges **all files c
 
 ---
 
-### Author’s Recommendation: next read [[#func]]
+### Author’s Recommendation: next read [[$func]]

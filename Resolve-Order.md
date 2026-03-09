@@ -8,7 +8,7 @@ flowchart TD
     B  --> |yes| C
     C[
         Executing If Existing:
-        1. #twin
+        1. $twin
         2. Constructor
         3. Inheritances
     ] --> E

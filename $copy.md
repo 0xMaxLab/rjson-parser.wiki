@@ -1,9 +1,9 @@
 ## Description
-The `#copy` command combines the functionality of [[#ref|#ref (reference)]] and the raptor function [deep_copy](https://github.com/coldrockgames/gml-raptor/wiki/Little-Helpers). \
+The `$copy` command combines the functionality of [[$ref|$ref (reference)]] and the raptor function [deep_copy](https://github.com/coldrockgames/gml-raptor/wiki/Little-Helpers). \
 It is used to **recursively clone structs or arrays**.
 
 ## Syntax
-**member:** `{ "key": "#copy:<path>" }` \
+**member:** `{ "key": "$copy:<path>" }` \
 **key:** _no implementation_
 ### Param(s)
 **path:** Define the path to a member, e.g. 'my/path/to/member'.  
@@ -17,8 +17,8 @@ The specified member (including all its children) will be cloned.
         "some_array": [ 0, 1, 2, 3 ],
         "some_string": "hi I am a string:)"
     },
-    // In the line below, the `#copy` command will deep copy the member `some_struct` and all of its children
-    "copy_struct": "#copy:some_struct"
+    // In the line below, the `$copy` command will deep copy the member `some_struct` and all of its children
+    "copy_struct": "$copy:some_struct"
 }
 ```
 ### After Apply

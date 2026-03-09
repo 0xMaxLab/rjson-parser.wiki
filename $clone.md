@@ -1,7 +1,7 @@
 ## Description
-The `#twin` command works like [[#copy]] command, except for the fact that it is a [[late apply command|Late Applying]].
+The `$clone` command works like [[$copy]] command, except for the fact that it is a [[late apply command|Late Applying]].
 ### What's the usecase?
-Right away the `#twin` command has some history, and was first implemented for our steam game [ENNEAD](https://www.coldrock.games/www/unannounced.php) due to some reference issues with runtime data, where more than one object shared data with the others and that's exactly why we implemented the command. 
+Right away the `$clone` command has some history, and was first implemented for our steam game [ENNEAD](https://www.coldrock.games/www/unannounced.php) due to some reference issues with runtime data, where more than one object shared data with the others and that's exactly why we implemented the command. 
 The usecase is very specific in my opinion, but we keept it as generic as possible,
 it is commonly used in the raptor [SKIN](https://github.com/coldrockgames/gml-raptor/wiki/UI-Skins) system,
 since the SKIN system makes runtime data injection very needly.
@@ -38,16 +38,16 @@ var obj = instance_create(20, 20, "Layer", Spider, init); // 0003
 > but members with reference types are still normally referenced.
 
 ### So far nothing special, right?
-But exactly this behavior was our problem, since you **mostly not want** your runtime data referenced by every object that is going to be created, you rather want to give every object its own unique runtime data. In order to fix that, we made the `#twin` to clone the given struct at [[Late Applying]] and since all members (including the twin struct) get transferred into a new struct (new reference), there is no way that the cloned twin struct is going to be referenced by the init struct. (So in reality `#twin` overrides the reference by cloning and assigning it to the original member which has been previously transferred.)
+But exactly this behavior was our problem, since you **mostly not want** your runtime data referenced by every object that is going to be created, you rather want to give every object its own unique runtime data. In order to fix that, we made the `$clone` to clone the given struct at [[Late Applying]] and since all members (including the twin struct) get transferred into a new struct (new reference), there is no way that the cloned twin struct is going to be referenced by the init struct. (So in reality `$clone` overrides the reference by cloning and assigning it to the original member which has been previously transferred.)
 > [!IMPORTANT]
-> Keep in mind that this behavior is only happening when using the `#twin` command directly in the init struct, \
+> Keep in mind that this behavior is only happening when using the `$clone` command directly in the init struct, \
 > since only the init struct (root struct) is getting swapped with the actual object. \
 > Let me give you two examples, in order to make things clear.
 
 
 ## Syntax
 **member:** _no implementation_ \
-**key:** `{ "#twin:key": { ... } }`
+**key:** `{ "$clone:key": { ... } }`
 ### Param(s)
 There are no parameters, just a struct that is going to be cloned. ([deep_copy](https://github.com/coldrockgames/gml-raptor/wiki/Little-Helpers))
 
@@ -55,12 +55,12 @@ There are no parameters, just a struct that is going to be cloned. ([deep_copy](
 ### Before Apply
 ```JS
 { // <-- root
-    "#twin:some_struct1": { // 0001
+    "$clone:some_struct1": { // 0001
         "some_array": [ 0, 1, 2, 3 ], // 0002
         "some_string": "hi I am a string:)"
     },
     "some_struct2": { // 0003
-        "#twin:sub_twin": {} // 0004
+        "$clone:sub_twin": {} // 0004
     }
 }
 ```
@@ -82,4 +82,4 @@ There are no parameters, just a struct that is going to be cloned. ([deep_copy](
 
 ---
 
-### Author’s Recommendation: next read [[#self]]
+### Author’s Recommendation: next read [[$self]]

@@ -8,8 +8,8 @@ When reading any JSON file with raptor (including **LG** and **RACE**),
 RichJson temporarily disables certain commands so they can be handled later during the **Late Apply** phase.
 
 **Disabled Commands:**    
-`#self`, `#twin`, `#invoke`, `#choose`, `#script`, `#find`, `#spawn`, `#states`, `#ui_root`, `#ui` \
-After reading any JSON file with raptor, these commands are going to be enabled again.
+`$this`, `$clone`, `$invoke` \
+After reading any JSON file with the parser, these commands are going to be enabled again.
 
 ### Late Apply
 To process **Late Apply**, the data struct must be resolved again.  
@@ -43,18 +43,18 @@ In addition, features like [[Constructor]] and [[Interface]] also have late appl
 // Image you want some random looking monsters
 // spider.json
 {
-    "sprite_index": "#asset:sprSpiderIdle_type{#choose:1,2,3,4,5}"
+    "sprite_index": "$asset:sprSpiderIdle_type{$choose:1,2,3,4,5}"
 }
 ```
 ### After Normal Apply
 > [!NOTE]
-> The [[#asset]] command is not resolved because of the late apply command [[#choose]]
+> The [[$asset]] command is not resolved because of the late apply command [[$choose]]
 ```JS
 // somewhere in gml code:
 var init_data = file_read_struct("monsters/spider.json");
 
 {
-    "sprite_index": "#asset:sprSpiderIdle_type{#choose:1,2,3,4,5}"
+    "sprite_index": "$asset:sprSpiderIdle_type{$choose:1,2,3,4,5}"
 }
 ```
 ### After Late Apply
@@ -76,18 +76,18 @@ var spider3 = instance_create(20, 60, Spider, init_data);
 // spider.json
 {
     // the function 'calculate_health_points' is initialized in the create event of the spider object
-    "hp": "#self#invoke:calculate_health_points"
+    "hp": "$self$invoke:calculate_health_points"
 }
 ```
 ### After Normal Apply
 > [!NOTE]
-> [[#self]] and [[#invoke]] are late apply commands
+> [[$self]] and [[$invoke]] are late apply commands
 ```JS
 // somewhere in gml code:
 var init_data = file_read_struct("monsters/spider.json");
 
 {
-    "hp": "#self#invoke:calculate_health_points"
+    "hp": "$self$invoke:calculate_health_points"
 }
 ```
 ### After Late Apply
@@ -106,13 +106,13 @@ var spider = instance_create(20, 20, Spider, init_data);
 // base.json
 {
     "name": null,
-    "hp": "#self#invoke:calculate_health_points",
+    "hp": "$self$invoke:calculate_health_points",
     "stats_text": null
 }
 // spider.json
 {
     "name": "Spider",
-    "stats_text": "Name: {#ref:name} \n HP: {#self:hp}"
+    "stats_text": "Name: {$ref:name} \n HP: {$self:hp}"
 }
 ```
 ### After Normal Apply
@@ -125,8 +125,8 @@ var init_data = struct_join(
 
 {
     "name": "Spider",
-    "hp": "#self#invoke:calculate_health_points",
-    "stats_text": "Name: Spider \n HP: {#self:hp}"
+    "hp": "$self$invoke:calculate_health_points",
+    "stats_text": "Name: Spider \n HP: {$self:hp}"
 }
 ```
 ### After Late Apply
@@ -143,4 +143,4 @@ var spider = instance_create(20, 20, Spider, init_data);
 
 ---
 
-### Author’s Recommendation: next read [[#twin]]
+### Author’s Recommendation: next read [[$clone]]

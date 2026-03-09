@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "_Sidebar.md",
+                "file": "String-Interpolation.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "_Sidebar"
+              "title": "String-Interpolation"
             }
           }
         ]
@@ -183,18 +183,33 @@
       "bases:Create new base": false
     }
   },
-  "active": "1a5f73c47d3b509d",
+  "active": "9949ec34ccc919ce",
   "lastOpenFiles": [
-    "#this.md",
-    "#merge.md",
-    "#env.md",
-    "#global.md",
-    "#clone.md",
-    "#color.md",
+    "Resolve-Order.md",
+    "Late-Applying.md",
+    "Keep-Key-Command.md",
+    "Inheritance.md",
+    "Configuration.md",
+    "Command-Piping.md",
+    "Command-Categories.md",
+    "Command-Batching.md",
+    "Array-Access.md",
+    "Advanced-Key-Syntax.md",
+    "$this.md",
+    "$ref-(reference).md",
+    "$merge_folder.md",
+    "$merge.md",
+    "$invoke.md",
+    "$folder.md",
+    "$file.md",
+    "$env.md",
+    "$copy.md",
+    "$clone.md",
     "_Sidebar.md",
+    "#global.md",
+    "#color.md",
     "#choose.md",
     "#bgr.md",
-    "#asset.md",
-    "_Footer.md"
+    "#asset.md"
   ]
 }
