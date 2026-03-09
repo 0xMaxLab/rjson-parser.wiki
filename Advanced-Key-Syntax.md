@@ -25,7 +25,7 @@ Let me give you some examples:
 ## Examples
 ### Before Apply
 > [!IMPORTANT]
-> If you want to know what `$clone` does, check out this [[page|$twin]].
+> If you want to know what `$clone` does, check out this [[$clone|page]].
 
 ```JS
 function Coord2() constructor {
@@ -68,7 +68,7 @@ function ILoggable() constructor {
 ```
 ### After Apply
 > [!NOTE]
-> No late applyment features were used here, except for the [[$twin]] command.
+> No late applyment features were used here, except for the [[$clone]] command.
 ```JS
 {
      "some_struct": {
