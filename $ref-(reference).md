@@ -42,4 +42,4 @@ The reference command is one of the core commands which is the reason why RichJS
 
 ---
 
-### Author’s Recommendation: next read [[$global]]
+### Author’s Recommendation: next read [[$env]]
