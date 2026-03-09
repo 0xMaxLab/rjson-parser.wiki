@@ -43,4 +43,4 @@ global.some_global = {
 
 ---
 
-### Author’s Recommendation: next read [[$asset]]
+### Author’s Recommendation: next read [[$file]]
