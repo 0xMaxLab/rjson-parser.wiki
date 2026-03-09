@@ -82,4 +82,4 @@ There are no parameters, just a struct that is going to be cloned. ([deep_copy](
 
 ---
 
-### Author’s Recommendation: next read [[$self]]
+### Author’s Recommendation: next read [[$this]]
