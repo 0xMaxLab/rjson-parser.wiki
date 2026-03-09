@@ -30,4 +30,4 @@ There are no parameters, just a function that is going to be invoked.
 
 ---
 
-### Author’s Recommendation: next read [[$choose]]
+### Author’s Recommendation: next read [[Create a Module]]
