@@ -75,4 +75,4 @@ Let me introduce you to you **RichJSON's Multi-Inheritance**!
 
 ---
 
-### Author’s Recommendation: next read [[Interface]]
+### Author’s Recommendation: next read [[Advanced Key Syntax]]
