@@ -28,39 +28,24 @@ Let me give you some examples:
 > If you want to know what `$clone` does, check out this [[page|$clone]].
 
 ```JS
-function Coord2() constructor {
+class Coord2() {
      x = 0;
      y = 0;
 		
-     length_xy = function() { return sqrt(sqr(x) + sqr(y)); }
+     length_xy = function() { return sqrt(x * x + y * y); }
 }
-
-function ILoggable() constructor {
-    
-    ctor {
-        __log_string = undefined;
-    }
-
-    get_log_string = function() {
-        if (__log_string == undefined) 
-            __log_string = $"{MY_CLASS_NAME} {some_variable} {some_status}";
-        
-        return __log_strinobject }
-}
+addClassMapping("Coord2", Coord2);
 
 {
      "some_object": {
          "y": 10
      },
 
-     "$twin:example1=Coord2": {
+     "$clone:example1=Coord2": {
          "x": 20,
          "y": 20
      },
-     "$twin:example2=Coord2::some_object": {
-         "x": 20
-     },
-     "example3=Coord2::some_object;ILoggable": {
+     "$clone:example2=Coord2::some_object": {
          "x": 20
      }
 }
@@ -74,27 +59,15 @@ function ILoggable() constructor {
          "y": 10
      },
 
-     "example1": { // "$twin:example1=Coord2"
+     "example1": { // "$clone:example1=Coord2"
          "x": 20,
          "y": 20,
          "length_xy": function() { return sqrt(sqr(x) + sqr(y)); }
      },
-     "example2": { // "$twin:example2=Coord2::some_object"
+     "example2": { // "$clone:example2=Coord2::some_object"
          "x": 20,
          "y": 10,
          "length_xy": function() { return sqrt(sqr(x) + sqr(y)); }
-     },
-     "example3": { // "example3=Coord2::some_object;ILoggable"
-         "x": 20,
-         "y": 10,
-         "length_xy": function() { return sqrt(sqr(x) + sqr(y)); },
-         "__log_string": undefined,
-         "get_log_string": function() {
-              if (__log_string == undefined) 
-                  __log_string = $"{MY_CLASS_NAME} {some_variable} {some_status}";
-        
-              return __log_string;
-         }
      }
 }
 ```
