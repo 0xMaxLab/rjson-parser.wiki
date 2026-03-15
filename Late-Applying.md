@@ -12,19 +12,19 @@ RichJson temporarily disables certain commands so they can be handled later duri
 After reading any JSON file with the parser, these commands are going to be enabled again.
 
 ### Late Apply
-To process **Late Apply**, the data struct must be resolved again.  
+To process **Late Apply**, the data object must be resolved again.  
 There are two options:
 
 **1. Manually** \
 Call the `rich_json_apply` function:
 ```JS
-/// @func rich_json_apply(_struct, _add_to_cache = true, _cryptkey = FILE_CRYPT_KEY)
-/// @desc Resolves RichJson expressions when contained in _struct
-/// @param {struct} _struct (root struct)
+/// @func rich_json_apply(_object, _add_to_cache = true, _cryptkey = FILE_CRYPT_KEY)
+/// @desc Resolves RichJson expressions when contained in _object
+/// @param {object} _object (root object)
 /// @param {bool} _add_to_cache = true  (are files going to be cached)
 /// @param {string} _cryptkey = FILE_CRYPT_KEY
-/// @returns {struct} _struct
-function rich_json_apply(_struct, _add_to_cache = true, _cryptkey = FILE_CRYPT_KEY) {
+/// @returns {object} _object
+function rich_json_apply(_object, _add_to_cache = true, _cryptkey = FILE_CRYPT_KEY) {
 ```
 **2. Automatically** \
 When using the raptor `instance_create` function or the [raptor Skin](https://github.com/coldrockgames/gml-raptor/wiki/UI-Skins) System, Late Apply happens automatically in the create event, provided by [_raptorBase](https://github.com/coldrockgames/gml-raptor/wiki/_raptorBase).
@@ -51,7 +51,7 @@ In addition, features like [[Constructor]] and [[Interface]] also have late appl
 > The [[$asset]] command is not resolved because of the late apply command [[$choose]]
 ```JS
 // somewhere in gml code:
-var init_data = file_read_struct("monsters/spider.json");
+var init_data = file_read_object("monsters/spider.json");
 
 {
     "sprite_index": "$asset:sprSpiderIdle_type{$choose:1,2,3,4,5}"
@@ -84,7 +84,7 @@ var spider3 = instance_create(20, 60, Spider, init_data);
 > [[$this]] and [[$invoke]] are late apply commands
 ```JS
 // somewhere in gml code:
-var init_data = file_read_struct("monsters/spider.json");
+var init_data = file_read_object("monsters/spider.json");
 
 {
     "hp": "$self$invoke:calculate_health_points"
@@ -118,9 +118,9 @@ var spider = instance_create(20, 20, Spider, init_data);
 ### After Normal Apply
 ```JS
 // somewhere in gml code:
-var init_data = struct_join(
-    file_read_struct("monsters/base.json"),
-    file_read_struct("monsters/spider.json")
+var init_data = object_join(
+    file_read_object("monsters/base.json"),
+    file_read_object("monsters/spider.json")
 );
 
 {

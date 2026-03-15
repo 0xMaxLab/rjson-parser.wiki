@@ -1,6 +1,6 @@
 ## Description
 The `$merge_folder`command works very similar to the [[$merge]] command,  
-but instead of referencing individual structs or arrays, it merges **all files contained in a referenced folder** into a single struct.
+but instead of referencing individual objects or arrays, it merges **all files contained in a referenced folder** into a single object.
 
 ## Syntax
 **mem:** `{ "key": "$merge_folder:<path>" }` \

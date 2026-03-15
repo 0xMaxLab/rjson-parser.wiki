@@ -11,14 +11,14 @@ The reference command is one of the core commands which is the reason why RichJS
 ### Before Apply
 ```JS
 { // <-- root
-    "some_struct": {
+    "some_object": {
         "some_array": [ 0, 1, 2, 3 ],
         "some_string": "hi I am a string:)"
     },
-    // in the above line the `$ref` command is going reference the member `some_array` of the struct 'some_struct'
-    "ref_array": "$ref:some_struct/some_array",
-    "ref_string": "$ref:some_struct/some_string",
-    "ref_struct": "$ref:some_struct"
+    // in the above line the `$ref` command is going reference the member `some_array` of the object 'some_object'
+    "ref_array": "$ref:some_object/some_array",
+    "ref_string": "$ref:some_object/some_string",
+    "ref_object": "$ref:some_object"
 }
 ```
 ### After Apply
@@ -27,13 +27,13 @@ The reference command is one of the core commands which is the reason why RichJS
 > Depending on the type, the given member may or may not be truly referenced.
 ```JS
 {
-    "some_struct": {
+    "some_object": {
         "some_array": [ 0, 1, 2, 3 ],
         "some_string": "hi I am a string:)"
     },
-    "ref_array": [ 0, 1, 2, 3 ],                 // "$ref:some_struct/some_array"
-    "ref_string": "hi I am a string:)",          // "$ref:some_struct/some_string"
-    "ref_struct": {                              // "$ref:some_struct"
+    "ref_array": [ 0, 1, 2, 3 ],                 // "$ref:some_object/some_array"
+    "ref_string": "hi I am a string:)",          // "$ref:some_object/some_string"
+    "ref_object": {                              // "$ref:some_object"
         "some_array": [ 0, 1, 2, 3 ],
         "some_string": "hi I am a string:)"
     }

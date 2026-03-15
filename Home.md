@@ -28,14 +28,14 @@ And yes, there *will* be use cases... I promise!
 }
 ```
 
-### 2. Read the file with the raptor function `readRichJsonFile`
+### 2. Read the file with the `readRichJsonFile` function
 ```js
 var obj = readRichJsonFile(<filepath>);
 ```
 
 ### How will the result object (file) look like?
 ```js
-{ // root struct
+{ // root object
 	"data": { // this object has the same reference id as the "reference_of_data" object
 		"data0": "value",
 		"data1": "value",

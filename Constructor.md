@@ -7,9 +7,9 @@ That's exactly what **Constructors** are for.
 There are two types of constructors you need to understand:
 
 **1. Normal Constructor** \
-Called instantly when RichJSON is resolved (e.g. via `file_read_struct` or `rich_json_apply`)
+Called instantly when RichJSON is resolved (e.g. via `file_read_object` or `rich_json_apply`)
 
-**2. Late Apply Constructor** \
+**2. Late Apply Conobjector** \
 Called later during [[Late Applying]].
 
 ## Syntax
@@ -30,7 +30,7 @@ function DataClass() : constructor {
 }
 
 {
-    "some_struct=DataClass": {
+    "some_object=Dobjectss": {
          "name": "Hawkmax"
     }
 }
@@ -38,7 +38,7 @@ function DataClass() : constructor {
 ### After Apply
 ```JS
 {
-    "some_struct": {
+    "some_object": {
          "name": "Hawkmax",
          "hp": 40
     }

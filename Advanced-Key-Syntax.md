@@ -2,18 +2,18 @@
 Let us summarize all **JSON key features**:
 
 ### 1. [[Key Command|Command Categories]]
-A simple RichJSON command that takes a struct as input: \
+A simple RichJSON command that takes a object as input: \
 `"$<command_name>:key": { ...params... }`
 
 ### 2. [[Constructor]]
-The Constructor called and joined with the given struct: \
+The Constructor called and joined with the given object: \
 **normal:** `{ "key=<class_name>": { ... } }` \
 **late:** `{ "key==<class_name>": { ... } }`
 
 ### 3. [[Inheritance]]
 Inheritance is basically a concatenation of RichJSON commands.  
-They are joined from left to right, and finally the given struct is joined as well: \
-`{ "key::$ref:path/to/struct, $file:path/to/file, ... <commands>": { ... } }`
+They are joined from left to right, and finally the given object is joined as well: \
+`{ "key::$ref:path/to/object, $file:path/to/file, ... <commands>": { ... } }`
 
 
 ## Using Features Together
@@ -45,12 +45,11 @@ function ILoggable() constructor {
         if (__log_string == undefined) 
             __log_string = $"{MY_CLASS_NAME} {some_variable} {some_status}";
         
-        return __log_string;
-    }
+        return __log_strinobject }
 }
 
 {
-     "some_struct": {
+     "some_object": {
          "y": 10
      },
 
@@ -58,10 +57,10 @@ function ILoggable() constructor {
          "x": 20,
          "y": 20
      },
-     "$twin:example2=Coord2::some_struct": {
+     "$twin:example2=Coord2::some_object": {
          "x": 20
      },
-     "example3=Coord2::some_struct;ILoggable": {
+     "example3=Coord2::some_object;ILoggable": {
          "x": 20
      }
 }
@@ -71,7 +70,7 @@ function ILoggable() constructor {
 > No late applyment features were used here, except for the [[$clone]] command.
 ```JS
 {
-     "some_struct": {
+     "some_object": {
          "y": 10
      },
 
@@ -80,12 +79,12 @@ function ILoggable() constructor {
          "y": 20,
          "length_xy": function() { return sqrt(sqr(x) + sqr(y)); }
      },
-     "example2": { // "$twin:example2=Coord2::some_struct"
+     "example2": { // "$twin:example2=Coord2::some_object"
          "x": 20,
          "y": 10,
          "length_xy": function() { return sqrt(sqr(x) + sqr(y)); }
      },
-     "example3": { // "example3=Coord2::some_struct;ILoggable"
+     "example3": { // "example3=Coord2::some_object;ILoggable"
          "x": 20,
          "y": 10,
          "length_xy": function() { return sqrt(sqr(x) + sqr(y)); },

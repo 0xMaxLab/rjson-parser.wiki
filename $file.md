@@ -1,7 +1,7 @@
 ## Description
 The `$file` command reads a **JSON file** and assigns its contents to the given member.
 > [!NOTE]
-> The `$file` command can only be used with JSON files that have a **root struct**. \
+> The `$file` command can only be used with JSON files that have a **root object**. \
 > JSON files with a root array are **not supported**.
  
 ## Syntax

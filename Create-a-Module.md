@@ -37,9 +37,9 @@ function(_cryptkey, _add_to_cache, _root, _current, _command, _member, _address,
 |---|---|
 |**_cryptkey**|This is primarly used by the raptor file functions.|
 |**_add_to_cache**|This is primarly used by the raptor file functions.|
-|**_root**|The current root struct, could be a file, game object, command result.|
-|**_current**|The current struct or array that is currently resolved.|
-|**_member**|The current **member's value** (string or struct) that is currently resolved.|
+|**_root**|The current root object, could be a file, game object, command result.|
+|**_current**|The current object or array that is currently resolved.|
+|**_member**|The current **member's value** (string or object) that is currently resolved.|
 |**_address**|The current **member's address** that is used by RichJSON.|
 |**_name**|The current **member's name**.|
 

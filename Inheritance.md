@@ -6,7 +6,7 @@ Let me introduce you to you **RichJSON's Multi-Inheritance**!
 
 ## Syntax
 **mem:** _no implementation_ \
-**key:** `{ "key::$ref:path/to/struct, $file:path/to/file, ... <commands>": { ... } }` \
+**key:** `{ "key::$ref:path/to/object, $file:path/to/file, ... <commands>": { ... } }` \
 **inheritance sign:** `::` \
 **command separator:** `,`
 
@@ -21,16 +21,16 @@ Let me introduce you to you **RichJSON's Multi-Inheritance**!
 }
 
 {
-    "parent_struct": {
+    "parent_object": {
         "some_value": "Hello World!"
     }
 
-    "child_struct1::parent_struct": {                  // $ref was left out
-        "some_other_value": "$ref:parent_struct"
+    "child_object1::parent_object": {                  // $ref was left out
+        "some_other_value": "$ref:parent_object"
     },
-    "child_struct2::parent_struct, $file:some_file": {},
-    "child_struct3::$file:some_file, parent_struct": {},
-    "child_struct4::$file:some_file, parent_struct": {
+    "child_object2::parent_object, $file:some_file": {},
+    "child_object3::$file:some_file, parent_object": {},
+    "child_object4::$file:some_file, parent_object": {
         "some_value": "Hawkmax"
     }
 }
@@ -41,7 +41,7 @@ Let me introduce you to you **RichJSON's Multi-Inheritance**!
 > but keep in mind that RichJSON Inheritance behaves very differently when it comes to reference data types 
 >
 > In particular:
->* Child structs will **never** directly reference parent members
+>* Child objects will **never** directly reference parent members
 >* Instead, values are copied, ensuring independency from the parent
 > 
 ```JS
@@ -51,23 +51,23 @@ Let me introduce you to you **RichJSON's Multi-Inheritance**!
 }
 
 {
-    "parent_struct": {
+    "parent_object": {
         "some_value": "Hello World!"
     }
 
-    "child_struct1": {                             // parent_struct
+    "child_object1": {                             // parent_object
         "some_value": "Hello World!",
-        "some_other_value": {                      // $ref:parent_struct
+        "some_other_value": {                      // $ref:parent_object
             "some_value": "Hello World!"
         }
     },
-    "child_struct2": {                             // parent_struct, $file:some_file
+    "child_object2": {                             // parent_object, $file:some_file
         "some_value": 80
     },
-    "child_struct3": {                             // $file:some_file, parent_struct
+    "child_object3": {                             // $file:some_file, parent_object
         "some_value": "Hello World!"
     },
-    "child_struct4": {                             // $file:some_file, parent_struct
+    "child_object4": {                             // $file:some_file, parent_object
         "some_value": "Hawkmax"
     }
 }

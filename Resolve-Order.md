@@ -2,20 +2,20 @@ Its totaly normal to get confused between all these different features RichJSON 
 PS.: This isn't a joke:3
 ```mermaid
 flowchart TD
-    Z[RichJSON Apply] --> |root struct| A
-    A[Current Struct/Array] --> B
-    B{Is Struct}
+    Z[RichJSON Apply] --> |root object| A
+    A[Current object/Array] --> B
+    B{Is object}
     B  --> |yes| C
     C[
         Executing If Existing:
         1. $twin
-        2. Constructor
+        2. Conobjector
         3. Inheritances
     ] --> E
     B --> |no| E
     E[Foreach Member Resolve] --> F
     E --> |finished foreach| K
-    F{Is Struct/Array}
+    F{Is object/Array}
     F --> |yes -> RichJSON Apply| A
     F --> |no| H
     H{Is RichJSON String}
@@ -23,7 +23,7 @@ flowchart TD
     H --> |no| J
     I[Execute Commands] --> J
     J[Next] --> E
-    K{Is Struct}
+    K{Is object}
     K  --> |yes| L
     K  --> |no| N
     L[
@@ -31,6 +31,6 @@ flowchart TD
         1. Key Commands
         2. Interfaces
     ] --> N
-    N[Return Current Struct/Array]   
+    N[Return Current object/Array]   
 
 ```
