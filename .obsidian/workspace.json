@@ -11,10 +11,14 @@
             "id": "0cf57240d78d7fa6",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "Command-Piping.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "New tab"
+              "title": "Command-Piping"
             }
           }
         ]
@@ -181,10 +185,10 @@
   },
   "active": "0cf57240d78d7fa6",
   "lastOpenFiles": [
-    "Untitled.canvas",
     "FileHelper.md",
     "Helper.md",
     "Home.md",
+    "Untitled.canvas",
     "Keep-Key-Command.md",
     "Late-Applying.md",
     "Create-a-Module.md",
