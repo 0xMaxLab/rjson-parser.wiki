@@ -21,7 +21,6 @@ but instead of referencing individual objects or arrays, it merges **all files c
 }
 // - skin.json
 {
-    "sprite_index": "$asset:sprNormalSpiderIdle",
     "image_xscale": 0.8,
     "image_yscale": 0.8
 }
@@ -51,7 +50,6 @@ but instead of referencing individual objects or arrays, it merges **all files c
     "normal_spider": {                                  // "$merge_folder:monsters/normal_spider"
         "name": "=lg/path/to/name",
         "aggro_range": 50,
-        "sprite_index": _sprite id_,
         "image_xscale": 0.8,
         "image_yscale": 0.8,
         "base_stats": {
