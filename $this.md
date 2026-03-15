@@ -1,8 +1,8 @@
 ## Description
-The `$self` command uses the same behavior like [[$twin]], \
+The `$self` command uses the same behavior like [[$clone]], \
 but instead of cloning the given object, it can be used to reference members at [[Late Applying]]. \
 For example, when the root object becomes the object that is going to be created, it's then possible to reference members of this object. \
-If this sounds confusing to you, please check out the [[$twin]] command first, where this behavior get's explained in depth.
+If this sounds confusing to you, please check out the [[$clone]] command first, where this behavior get's explained in depth.
 
 ## Syntax
 **mem:** `{ "key": "$self:<path>" }` \
