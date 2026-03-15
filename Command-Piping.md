@@ -15,17 +15,16 @@ For example:`$file:my/path|without/ref`
 ```JS
 // some_file.json located in 'datafiles'
 {
-     "some_color": "$color:c_blue",
      "some_object": {}
 }
 
 {
     "some_object": {
-        "some_function": "$func:do_something"
+        "some_function": "$env:do_something"
     },
 
-    "ref_color1": "$file:some_file|$ref:some_color",
-    "ref_color2": "$file:some_file|some_color",          // <-- $ref is not required
+    "ref_object1": "$file:some_file|$ref:some_object",
+    "ref_object2": "$file:some_file|some_object",          // <-- $ref is not required
 
     "copy_object": "$file:some_file|$copy:some_object",
     "function_result": "$ref:some_object|$invoke:some_function"
@@ -38,8 +37,8 @@ For example:`$file:my/path|without/ref`
         "some_function": _function pointer_
     },
 
-    "ref_color1": _runtime color value_,             // "$file:some_file|$ref:some_color"
-    "ref_color2": _runtime color value_,             // "$file:some_file|some_color"
+    "ref_object1": {},                               // "$file:some_file|$ref:some_object"
+    "ref_object2": {},                               // "$file:some_file|some_object"
 
     "copy_object": {},                               // "$file:some_file|$copy:some_object"
     "function_result": "Hello World!"                // "$ref:some_object|$invoke:some_function"
