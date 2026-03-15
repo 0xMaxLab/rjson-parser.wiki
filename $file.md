@@ -28,7 +28,7 @@ The `$file` command reads a **JSON file** and assigns its contents to the given 
 > If the given JSON file contains RichJSON commands, those will be resolved as well.
 > Quite handy right? ;)
 
-This command allows you to build a highly modular file structure without changing a single line of GML code! \
+This command allows you to build a highly modular file structure without changing a single line of code! \
 For example, you can have one master file that references multiple other data files.
 And it gets even better when combined with the [[$folder]]
  command!
