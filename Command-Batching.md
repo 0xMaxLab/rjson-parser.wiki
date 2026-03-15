@@ -15,9 +15,10 @@ In particular, it provides opportunities for **RichJSON modules**.
 function do_something() {
     return "Hello World!";
 }
+addRichJsonEnv("do_something", do_something);
 
 {
-    "text": "$func$invoke:do_something"
+    "text": "$env$invoke:do_something"
 }
 ```
 ### After Applyment
