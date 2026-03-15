@@ -12,25 +12,6 @@ When a command is marked to be "kept," RichJSON ensures the command definition i
 
 This function makes the key commands "constant" for a given JSON object by cloning the internal command member. This prevents the second resolution from mutating the original command state of the first resolution.
 
-```JS
-/**
- * Make key commands constant for given JSON object.
- * @param {Object} jsonObject
- * @returns {Object} The modified jsonObject
- */
-export function keepKeyCommands(jsonObject) {
-    if (Object.hasOwn(jsonObject, __RICH_JSON_KEY_COMMAND_MEMBER)) {
-        // Clone the internal command storage to prevent mutation during re-resolution
-        jsonObject[__RICH_JSON_KEY_COMMAND_MEMBER] = cloneObject(jsonObject[__RICH_JSON_KEY_COMMAND_MEMBER]);
-    }
-    return jsonObject;
-}
-```
-
----
-
-## 📖 Implementation in Custom Modules
-
 If you are writing a custom module and want your command to support multiple resolutions, you must invoke the preservation logic within your command function.
 
 ## Example
