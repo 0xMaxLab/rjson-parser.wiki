@@ -1,5 +1,5 @@
 ## Description
-The `$copy` command combines the functionality of [[$ref|$ref (reference)]] and the helper function [[Helper|cloneObject]]. \
+The `$copy` command combines the functionality of [[$ref|$ref (reference)]] and the helper function [[cloneObject|Helper]]. \
 It is used to **recursively clone objects or arrays**.
 
 ## Syntax
