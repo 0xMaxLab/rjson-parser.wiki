@@ -1,6 +1,27 @@
 ## Description
-The `$global` command acts very similar to the [[$ref|$ref (reference)]] command, despite the fact that it is used to reference global variables.
+The `$env` command functions similarly to a reference command, but instead of pointing to other files, it retrieves values from a central **Environment Registry** defined in your code. This is ideal for injecting dynamic constants, configuration settings, or system-wide objects into your data.
 
+## 1. Registering Environment Variables
+
+Before a variable can be used in JSON, it must be added to the environment. The registry ensures that your macros are unique and protected.
+```
+const systemConfig = {
+    version: "1.0.4",
+    api_endpoint: "https://api.example.com",
+    features: {
+        logging: true
+    }
+};
+
+// Register a single environment variable
+addRichJsonEnv("Config", systemConfig);
+
+// Register multiple environment variables at once
+addRichJsonEnvs({
+    "Config": systemConfig,
+    "DEBUG_MODE": true
+});
+```
 ## Syntax
 **member:** `{ "key": "$global:<path>" }` \
 **key:** _no implementation_
@@ -10,34 +31,33 @@ The `$global` command acts very similar to the [[$ref|$ref (reference)]] command
 ## Example
 ### Before Apply
 ```JS
-// somewhere in gml code:
-global.some_global = {
-    "some_array": [ [ 0, 1 ], {}, "Hello World!" ],
-    "some_object": {
-         "some_member": false
+// Registered in your application code:
+addRichJsonEnv("Settings", {
+    "theme": "dark",
+    "thresholds": [10, 50, 100],
+    "metadata": {
+        "author": "Admin"
     }
-};
+});
 
-{ // <-- root
-    // in the above line the `$global` command is going to reference the global variable `some_global`
-    "ref_global": "$global:some_global",
-    "ref_array": "$global:some_global/some_array",
-    "ref_object": "$global:some_global/some_object"
+{
+    "app_settings": "$env:Settings",
+    "current_theme": "$env:Settings/theme",
+    "primary_threshold": "$env:Settings/thresholds/0"
 }
 ```
 ### After Apply
 ```JS
 {
-	"ref_global": {                                          // "$global:some_global"
-         "some_array": [ [ 0, 1 ], {}, "Hello World!" ],
-         "some_object": {
-              "some_member": false
-         }
+    "app_settings": {
+        "theme": "dark",
+        "thresholds": [10, 50, 100],
+        "metadata": {
+            "author": "Admin"
+        }
     },
-    "ref_array": [ [ 0, 1 ], {}, "Hello World!" ],           // "$global:some_global/some_array"
-    "ref_object": {                                          // "$global:some_global/some_object"
-         "some_member": false
-    }
+    "current_theme": "dark",
+    "primary_threshold": 10
 }
 ```
 

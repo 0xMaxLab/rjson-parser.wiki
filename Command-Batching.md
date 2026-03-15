@@ -1,7 +1,7 @@
 ## Description
 **Command batching** was implemented to allow combining multiple commands into a single expression.  
 Although this feature is very specific and not often used in practice, it still has valid use cases.  
-In particular, it provides opportunities for **RichJson modules**.
+In particular, it provides opportunities for **RichJSON modules**.
 
 ## Syntax
 **member:** `{ "key": "$first$second$third:<params>" }` \

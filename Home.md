@@ -23,7 +23,7 @@ And yes, there *will* be use cases... I promise!
 		"data1": "value",
 		"data2": "value"
 	},
-	"reference_of_data": "$ref:data" // this is were the magic happens $ref is a RichJson command,
+	"reference_of_data": "$ref:data" // this is were the magic happens $ref is a RichJSON command,
                                      // which will resolve the path starting at the file root
 }
 ```

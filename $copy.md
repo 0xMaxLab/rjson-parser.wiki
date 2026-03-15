@@ -1,5 +1,5 @@
 ## Description
-The `$copy` command combines the functionality of [[$ref|$ref (reference)]] and the raptor function [deep_copy](https://github.com/coldrockgames/gml-raptor/wiki/Little-Helpers). \
+The `$copy` command combines the functionality of [[$ref|$ref (reference)]] and the helper function [[Helper|cloneObject]]. \
 It is used to **recursively clone objects or arrays**.
 
 ## Syntax

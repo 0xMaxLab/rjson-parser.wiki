@@ -1,143 +1,69 @@
 ## Description
-If **String Interpolation** wasn’t challenging enough, then **Late Applying** is for you.  
-Because of the varying timing of resolution, this feature can become quite complex. 
+Late Applying is a two-phase resolution process in RichJSON. It allows certain commands to remain "dormant" during the initial load, only resolving when the final data structure is fully initialized or manually triggered.
 
-## When does RichJSON resolve?
-### Normal Apply
-When reading any JSON file with raptor (including **LG** and **RACE**),  
-RichJson temporarily disables certain commands so they can be handled later during the **Late Apply** phase.
+## The Two Phases of Resolution
 
-**Disabled Commands:**    
-`$this`, `$clone`, `$invoke` \
-After reading any JSON file with the parser, these commands are going to be enabled again.
+## 1. Normal Apply (Initial Load)
 
-### Late Apply
-To process **Late Apply**, the data object must be resolved again.  
-There are two options:
+When a JSON file is first parsed, RichJSON resolves most standard expressions. However, specific commands are **temporarily disabled** to prevent premature evaluation.
+- **Disabled by Default:** `$this`, `$clone`, `$invoke`.
+- **Behavior:** These commands are treated as literal strings during this phase.
 
-**1. Manually** \
-Call the `rich_json_apply` function:
+## 2. Late Apply (Resolution)
+
+To process the remaining logic, the data object must be resolved again. This is useful for commands that depend on a specific context (like a target object's properties) that might not be available during the first read.
+
+## Manual Resolution
+
+Use the `parseRichJson` function to manually trigger the resolution of late-apply commands within a structure.
 ```JS
-/// @func rich_json_apply(_object, _add_to_cache = true, _cryptkey = FILE_CRYPT_KEY)
-/// @desc Resolves RichJson expressions when contained in _object
-/// @param {object} _object (root object)
-/// @param {bool} _add_to_cache = true  (are files going to be cached)
-/// @param {string} _cryptkey = FILE_CRYPT_KEY
-/// @returns {object} _object
-function rich_json_apply(_object, _add_to_cache = true, _cryptkey = FILE_CRYPT_KEY) {
-```
-**2. Automatically** \
-When using the raptor `instance_create` function or the [raptor Skin](https://github.com/coldrockgames/gml-raptor/wiki/UI-Skins) System, Late Apply happens automatically in the create event, provided by [_raptorBase](https://github.com/coldrockgames/gml-raptor/wiki/_raptorBase).
-
-### Why is it important to understand Late Apply?
-Because the tricky part is that commands can be influenced by late apply commands, which can be complex sometimes. \
-In addition, features like [[Constructor]] and [[Interface]] also have late apply behavior, which will be covered later. 
-
-> [!IMPORTANT]
-> The following examples are not [[Best Practices]].  
-> They are only intended to demonstrate possible use cases.
-
-## Example 1 Random Monsters
-### Before Apply
-```JS
-// Image you want some random looking monsters
-// spider.json
-{
-    "sprite_index": "$asset:sprSpiderIdle_type{$choose:1,2,3,4,5}"
-}
-```
-### After Normal Apply
-> [!NOTE]
-> The [[$asset]] command is not resolved because of the late apply command [[$choose]]
-```JS
-// somewhere in gml code:
-var init_data = file_read_object("monsters/spider.json");
-
-{
-    "sprite_index": "$asset:sprSpiderIdle_type{$choose:1,2,3,4,5}"
-}
-```
-### After Late Apply
-```JS
-// somewhere in gml code:
-// Since instance_create automatically resolves RichJson, the spiders will get random sprites:
-var spider1 = instance_create(20, 20, Spider, init_data);
-var spider2 = instance_create(20, 40, Spider, init_data);
-var spider3 = instance_create(20, 60, Spider, init_data);
-
-{
-    "sprite_index": _sprite id_
-}
-```
-## Example 2 Preprocessing
-### Before Apply
-```JS
-// Image you want to make some preprocessing
-// spider.json
-{
-    // the function 'calculate_health_points' is initialized in the create event of the spider object
+const data = {
     "hp": "$self$invoke:calculate_health_points"
-}
-```
-### After Normal Apply
-> [!NOTE]
-> [[$this]] and [[$invoke]] are late apply commands
-```JS
-// somewhere in gml code:
-var init_data = file_read_object("monsters/spider.json");
+};
 
-{
-    "hp": "$self$invoke:calculate_health_points"
-}
+// Resolves $self and $invoke
+const resolvedData = parseRichJson(data);
 ```
-### After Late Apply
-```JS
-// somewhere in gml code:
-var spider = instance_create(20, 20, Spider, init_data);
 
-{
-    "hp": _calculated hp value_
-}
-```
-## Example 3 Modular Content Creation
-### Before Apply
-```JS
-// Image you have a base file and a specific monster file
-// base.json
-{
-    "name": null,
-    "hp": "$self$invoke:calculate_health_points",
-    "stats_text": null
-}
-// spider.json
-{
-    "name": "Spider",
-    "stats_text": "Name: {$ref:name} \n HP: {$self:hp}"
-}
-```
-### After Normal Apply
-```JS
-// somewhere in gml code:
-var init_data = object_join(
-    file_read_object("monsters/base.json"),
-    file_read_object("monsters/spider.json")
-);
+## Why Use Late Apply?
 
-{
-    "name": "Spider",
-    "hp": "$self$invoke:calculate_health_points",
-    "stats_text": "Name: Spider \n HP: {$self:hp}"
+Late Applying is essential for **Modular Content Creation** and **Dynamic Dependencies**. It allows you to:
+
+1. **Delay Logic:** Keep function calls (`$invoke`) or self-references (`$this`) dormant until the object is actually used in your application.
+2. **Preprocessing:** Merge multiple JSON files first, and only resolve the internal references once the final combined object is ready.
+3. **Randomization:** Defer choices (like `$choose`) so that every time an object is "applied," it generates a unique result from the same template.
+
+## Example: Modular Merging
+
+**base.json**
+
+```JSON
+{ "hp": "$self$invoke:get_base_hp" }
+```
+
+**extension.json**
+
+```JSON
+{ "name": "Entity", "status": "Health: {$ref:hp}" }
+```
+
+**After Normal Apply (Merged):**
+
+```JSON
+{ 
+  "name": "Entity", 
+  "hp": "$self$invoke:get_base_hp", 
+  "status": "Health: {$ref:hp}" 
 }
 ```
-### After Late Apply
-```JS
-// somewhere in gml code:
-var spider = instance_create(20, 20, Spider, init_data);
 
-{
-    "name": "Spider",
-    "hp": 30,
-    "stats_text": "Name: Spider \n HP: 30"
+**After Late Apply:**
+
+```JSON
+{ 
+  "name": "Entity", 
+  "hp": 100, 
+  "status": "Health: 100" 
 }
 ```
 

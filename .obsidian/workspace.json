@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "a00c1c1af34e4ba6",
+        "id": "0f9ccc6d40cad0ea",
         "type": "tabs",
         "children": [
           {
-            "id": "8f8364df25437ec1",
+            "id": "0cf57240d78d7fa6",
             "type": "leaf",
             "state": {
               "type": "empty",
@@ -179,33 +179,33 @@
       "bases:Create new base": false
     }
   },
-  "active": "8f8364df25437ec1",
+  "active": "0cf57240d78d7fa6",
   "lastOpenFiles": [
-    "$merge_folder.md",
-    "String-Interpolation.md",
-    "Resolve-Order.md",
-    "Late-Applying.md",
-    "Keep-Key-Command.md",
-    "Inheritance.md",
+    "Untitled.canvas",
+    "FileHelper.md",
+    "Helper.md",
     "Home.md",
+    "Keep-Key-Command.md",
+    "Late-Applying.md",
     "Create-a-Module.md",
-    "Constructor.md",
-    "Command-Piping.md",
+    "Command-Batching.md",
     "Array-Access.md",
     "Advanced-Key-Syntax.md",
-    "$this.md",
     "$ref-(reference).md",
-    "$merge.md",
-    "$file.md",
-    "$env.md",
-    "$copy.md",
-    "$clone.md",
-    "Untitled.md",
-    "Configuration.md",
-    "Command-Categories.md",
-    "Command-Batching.md",
-    "$invoke.md",
     "$folder.md",
-    "_Sidebar.md"
+    "$file.md",
+    "Command-Piping.md",
+    "Constructor.md",
+    "Inheritance.md",
+    "$this.md",
+    "$copy.md",
+    "Configuration.md",
+    "Resolve-Order.md",
+    "_Sidebar.md",
+    "Resolve Order.md",
+    "$env.md",
+    "$merge_folder.md",
+    "String-Interpolation.md",
+    "$merge.md"
   ]
 }

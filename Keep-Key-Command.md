@@ -1,24 +1,58 @@
-## Description
-Conceptually RichJSON resolves commands, inheritance, etc. only once. \
-So if you want to resolve JSON a second time you would need a unsresolved copy of the according object. But of course this would be very disapointing when using commands like [[$this]], [[$clone]] or [[$invoke]] since these commands are creating something that is often used more than once. So of course we had our troubles with this behaviour but on the other side, resolving everything every time would not be an option, due to performance reasons. \
-**You can image the rest of the story, right?**
-## Keep Key Command was born
-So we came up with a compromise, which included resolving Key Commands a second time, Member Commands however, can not be resolved a second time as the RichJSON command string gets overriten by the result. This can be achieved by using the following function:
+By default, RichJSON resolves expressions only once to maximize performance. When a command is resolved, the original command string is overwritten by its result. While efficient, this presents a challenge for objects intended to be reused or re-resolved multiple times (e.g., templates used with `$clone` or `$invoke`).
+
+The **Keep Key Command** system provides a compromise: it allows **Key Commands** to be preserved and resolved multiple times, while standard **Member Commands** remain one-time resolutions.
+
+---
+
+## 🛠 How it Works
+
+When a command is marked to be "kept," RichJSON ensures the command definition is stored in a way that survives the first resolution phase. This is achieved by isolating the command metadata within the object.
+
+## `keepKeyCommands(jsonObject)`
+
+This function makes the key commands "constant" for a given JSON object by cloning the internal command member. This prevents the second resolution from mutating the original command state of the first resolution.
+
 ```JS
-/// @func rich_json_keep_key_command(_member)
-/// @desc Includes the command into the object of the corresponding key command.
-///       Which makes the command resolveable more than once.
-function rich_json_keep_key_command(_member) {
-```
-## Example
-```JS
-function(_cryptkey, _add_to_cache, _root, _current, _command, _member, _address, _name) {
-    rich_json_keep_key_command(_member); // _member has to be a object
-    // your implementation
-    return rv;
+/**
+ * Make key commands constant for given JSON object.
+ * @param {Object} jsonObject
+ * @returns {Object} The modified jsonObject
+ */
+export function keepKeyCommands(jsonObject) {
+    if (Object.hasOwn(jsonObject, __RICH_JSON_KEY_COMMAND_MEMBER)) {
+        // Clone the internal command storage to prevent mutation during re-resolution
+        jsonObject[__RICH_JSON_KEY_COMMAND_MEMBER] = cloneObject(jsonObject[__RICH_JSON_KEY_COMMAND_MEMBER]);
+    }
+    return jsonObject;
 }
 ```
 
 ---
 
+## 📖 Implementation in Custom Modules
+
+If you are writing a custom module and want your command to support multiple resolutions, you must invoke the preservation logic within your command function.
+
+## Example
+
+```JS
+function(root, current, command, member, address, name) {
+    // If 'member' is an object representing a key command, 
+    // we preserve it so it can be resolved again later.
+    keepKeyCommands(member); 
+
+    let result = /* your logic */;
+    return result;
+}
+```
+
+## Key Differences
+
+| **Feature**     | **Member Command**                    | **Key Command (with Keep)**                |
+| --------------- | ------------------------------------- | ------------------------------------------ |
+| **Resolution**  | Resolved once; string is overwritten. | Resolved every time the object is applied. |
+| **Performance** | High (no overhead).                   | Moderate (requires cloning/re-parsing).    |
+| **Use Case**    | Static data, one-off calculations.    | Dynamic templates, `$clone`, `$invoke`.    |
+
+---
 ### Author’s Recommendation: next read [[Configuration]]

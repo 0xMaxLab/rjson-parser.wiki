@@ -1,6 +1,8 @@
 ## Getting started
 * [[Home]]
 * [[Configuration]]
+* [[Helper]]
+* [[FileHelper]]
 ## Technical Concepts
 * [[Command Categories]]
 * [[Command Batching]]

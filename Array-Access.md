@@ -1,6 +1,6 @@
 ## Description
 Since JSON structures also consist of arrays,  
-RichJson allows you to directly **reference elements of arrays** as well.
+RichJSON allows you to directly **reference elements of arrays** as well.
 
 ## Syntax
 **reference path:** `my/path/to/some_3d_array[2][0][4]`

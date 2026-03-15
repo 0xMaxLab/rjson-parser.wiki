@@ -1,6 +1,6 @@
 ## Description
 The `$folder` command reads **all JSON files from a given folder** and assigns them to the specified member. \
-For further reference, see also the Raptor function `directory_read_data_tree` [here](https://github.com/coldrockgames/gml-raptor/wiki/File-Access-%28Sync-Async%29).
+For further reference, see also the helper function [[FileHelper|readRichJsonDirectory]].
  
 ## Syntax
 **member:** `{ "key": "$folder:<path>" }` \

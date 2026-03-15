@@ -25,7 +25,7 @@ The `$file` command reads a **JSON file** and assigns its contents to the given 
 }
 ```
 > [!IMPORTANT]
-> If the given JSON file contains RichJson commands, those will be resolved as well.
+> If the given JSON file contains RichJSON commands, those will be resolved as well.
 > Quite handy right? ;)
 
 This command allows you to build a highly modular file structure without changing a single line of GML code! \
