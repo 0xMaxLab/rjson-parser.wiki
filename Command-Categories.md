@@ -6,7 +6,6 @@ The result of the command is going to be replaced with the string.
 
 ### Key Commands
 As the name suggest these type of commands can be used in keys. \
-The word 'key' again comes from the JSON format, the equivalent in GameMaker would be member. \
 **Syntax:** \
 `"$<command_name>:key": { ...params... }`
 > [!IMPORTANT]
