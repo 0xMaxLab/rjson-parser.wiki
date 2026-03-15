@@ -18,10 +18,10 @@ To process the remaining logic, the data object must be resolved again. This is 
 Use the `parseRichJson` function to manually trigger the resolution of late-apply commands within a structure.
 ```JS
 const data = {
-    "hp": "$self$invoke:calculate_health_points"
+    "hp": "$this$invoke:calculate_health_points"
 };
 
-// Resolves $self and $invoke
+// Resolves $this and $invoke
 const resolvedData = parseRichJson(data);
 ```
 
@@ -29,7 +29,7 @@ const resolvedData = parseRichJson(data);
 
 Late Applying is essential for **Modular Content Creation** and **Dynamic Dependencies**. It allows you to:
 
-1. **Delay Logic:** Keep function calls (`$invoke`) or self-references (`$this`) dormant until the object is actually used in your application.
+1. **Delay Logic:** Keep function calls (`$invoke`) or this-references (`$this`) dormant until the object is actually used in your application.
 2. **Preprocessing:** Merge multiple JSON files first, and only resolve the internal references once the final combined object is ready.
 3. **Randomization:** Defer choices (like `$choose`) so that every time an object is "applied," it generates a unique result from the same template.
 
@@ -38,7 +38,7 @@ Late Applying is essential for **Modular Content Creation** and **Dynamic Depend
 **base.json**
 
 ```JSON
-{ "hp": "$self$invoke:get_base_hp" }
+{ "hp": "$this$invoke:get_base_hp" }
 ```
 
 **extension.json**
@@ -52,7 +52,7 @@ Late Applying is essential for **Modular Content Creation** and **Dynamic Depend
 ```JSON
 { 
   "name": "Entity", 
-  "hp": "$self$invoke:get_base_hp", 
+  "hp": "$this$invoke:get_base_hp", 
   "status": "Health: {$ref:hp}" 
 }
 ```
