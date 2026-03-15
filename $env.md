@@ -4,7 +4,7 @@ The `$env` command functions similarly to a reference command, but instead of po
 ## 1. Registering Environment Variables
 
 Before a variable can be used in JSON, it must be added to the environment. The registry ensures that your macros are unique and protected.
-```
+```JS
 const systemConfig = {
     version: "1.0.4",
     api_endpoint: "https://api.example.com",
