@@ -1,6 +1,6 @@
 ## Description
 The `$folder` command reads **all JSON files from a given folder** and assigns them to the specified member. \
-For further reference, see also the helper function [[FileHelper|readRichJsonDirectory]].
+For further reference, see also the helper function [[readRichJsonDirectory|FileHelper]].
  
 ## Syntax
 **member:** `{ "key": "$folder:<path>" }` \
