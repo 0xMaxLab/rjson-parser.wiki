@@ -14,45 +14,42 @@ which means it can still be read by any standard JSON parser or editor.
 * And if that weren’t enough, you can also create **custom modules** to implement new commands for your specific use cases.  
 And yes, there *will* be use cases... I promise!
 
-## How does it look like?
-### 1. Just create a JSON file
-```js
-{ // root object
-	"data": {
-		"data0": "value",
-		"data1": "value",
-		"data2": "value"
-	},
-	"reference_of_data": "$ref:data" // this is were the magic happens $ref is a RichJSON command,
-                                     // which will resolve the path starting at the file root
-}
-```
-
-### 2. Read the file with the `readRichJsonFile` function
-```js
-var obj = readRichJsonFile(<filepath>);
-```
-
-### How will the result object (file) look like?
-```js
-{ // root object
-	"data": { // this object has the same reference id as the "reference_of_data" object
-		"data0": "value",
-		"data1": "value",
-		"data2": "value"
-	},
-	"reference_of_data": { // this object has the same reference id as the "data" object
-		"data0": "value",
-		"data1": "value",
-		"data2": "value"
+## How It Works   
+#### 1. Define your structure  
+```JSON  
+{   
+	"data_template": {  
+	    "data0": "value",    
+	    "data1": "value",    
+	    "data2": "value"  
+	},  
+	"applied_reference": "$ref:data_template"
+}  
+```  
+  
+#### 2. Resolve the data  
+```JS  
+import * as RichJson from "@rjson/parser"  
+  
+let obj = RichJson.parse(data);  
+```  
+  
+#### 3. The Result  
+  
+The output is a fully resolved, standard JSON object where all references are hydrated:  
+```JSON  
+{   
+	"data_template": {   
+		"data0": "value",  
+		"data1": "value",    
+		"data2": "value"  
+	},  
+	"applied_reference": {    
+		"data0": "value",  
+	    "data1": "value",    
+	    "data2": "value"  
 	}
-}
-```
-
-And of course you do not have to name your field "reference_of_data" in order to use the command `$ref`.
-Member names are only relevant for path declarations.
-
-Yours,\
-Maximilian
-
+}  
+```  
+  
 ## PS: Start by understanding [[Command Categories]].
