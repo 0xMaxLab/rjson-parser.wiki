@@ -17,12 +17,14 @@ To process the remaining logic, the data object must be resolved again. This is 
 
 Use the `parseRichJson` function to manually trigger the resolution of late-apply commands within a structure.
 ```JS
+import * as RichJson from "@rjson/parser"
+
 const data = {
     "hp": "$this$invoke:calculate_health_points"
 };
 
 // Resolves $this and $invoke
-const resolvedData = parseRichJson(data);
+const resolvedData = RichJson.parse(data);
 ```
 
 ## Why Use Late Apply?

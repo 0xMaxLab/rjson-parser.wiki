@@ -5,6 +5,8 @@ The `$env` command functions similarly to a reference command, but instead of po
 
 Before a variable can be used in JSON, it must be added to the environment. The registry ensures that your macros are unique and protected.
 ```JS
+import * as RichJson from "@rjson/parser"
+
 const systemConfig = {
     version: "1.0.4",
     api_endpoint: "https://api.example.com",
@@ -14,10 +16,10 @@ const systemConfig = {
 };
 
 // Register a single environment variable
-addRichJsonEnv("Config", systemConfig);
+RichJson.addEnvironmentVariable("Config", systemConfig);
 
 // Register multiple environment variables at once
-addRichJsonEnvs({
+RichJson.addEnvironmentVariables({
     "Config": systemConfig,
     "DEBUG_MODE": true
 });
@@ -31,8 +33,10 @@ addRichJsonEnvs({
 ## Example
 ### Before Apply
 ```JS
+import {addEnvironmentVariable} from "@rjson/parser"
+
 // Registered in your application code:
-addRichJsonEnv("Settings", {
+RichJson.addEnvironmentVariable("Settings", {
     "theme": "dark",
     "thresholds": [10, 50, 100],
     "metadata": {

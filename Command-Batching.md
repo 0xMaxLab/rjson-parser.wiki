@@ -12,10 +12,12 @@ In particular, it provides opportunities for **RichJSON modules**.
 ## Example
 ### Before Applyment
 ```JS
+import * as RichJson from "@rjson/parser"
+
 function do_something() {
     return "Hello World!";
 }
-addRichJsonEnv("do_something", do_something);
+RichJson.addEnvironmentVariable("do_something", do_something);
 
 {
     "text": "$env$invoke:do_something"

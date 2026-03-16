@@ -22,15 +22,16 @@ All command functions receive the following parameters: `function(root, current,
 
 Registering a module makes it available, but you must **Include** it to activate its commands.
 
-- **`registerRichJsonModule(module)`**: Stores the module in the registry.
-- **`includeRichJsonModule(name)`**: Activates the module's commands. Note: You **cannot** override built-in commands.
-- **`excludeRichJsonModule(name)`**: Deactivates the module's commands without removing it from the registry.
-- **`unregisterRichJsonModule(name)`**: Removes the module entirely. **Fails if the module is currently included.** 
-- **`isRichJsonModuleRegistered(name)`**: Checks if a module exists in the registry.
+- **`registerModule(module)`**: Stores the module in the registry.
+- **`includeModule(name)`**: Activates the module's commands. Note: You **cannot** override built-in commands.
+- **`excludeModule(name)`**: Deactivates the module's commands without removing it from the registry.
+- **`unregisterModule(name)`**: Removes the module entirely. **Fails if the module is currently included.** 
+- **`isModuleRegistered(name)`**: Checks if a module exists in the registry.
 
 ## 💡 Example Implementation
 
 ```JS
+import * as RichJson from "@rjson/parser"
 // 1. Define and Register
 const myModule = new RichJsonModule("my_module")
     .addCommand("ilog", (root, current, cmd, member) => {
@@ -42,11 +43,11 @@ const myModule = new RichJsonModule("my_module")
          return member;
     });
 
-registerRichJsonModule(myModule);
+RichJson.registerModule(myModule);
 
 // 2. Activate
-includeRichJsonModule("my_module");
+RichJson.includeModule("my_module");
 ```
 
 ---
-### Author’s Recommendation: next read [[Keep-Key-Command]]
+### Author’s Recommendation: next read [[Keep Key Command]]

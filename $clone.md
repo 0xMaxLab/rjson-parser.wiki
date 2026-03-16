@@ -6,6 +6,8 @@ The usecase is very specific, but we it is designed as generic as possible.
 
 ### In fact the behavior appears when using reference data types:
 ```JS
+import {mergeIntoTarget} from "@rjson/parser"
+
 let data = {
     some_data: {},
     some_value: 80
@@ -17,6 +19,8 @@ Now if `mergeIntoTarget` is called the reference of the data object \
 does not vanish, rather all values of the data object are transferred/merged into the target object. \
 No worries, I will take you by the hand for this one ;)
 ```JS
+import {mergeIntoTarget} from "@rjson/parser"
+
 // Let us use some pseudo references.
 var data = { // 0001
     some_data: {}, // 0002

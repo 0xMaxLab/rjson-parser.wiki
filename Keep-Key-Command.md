@@ -17,6 +17,8 @@ If you are writing a custom module and want your command to support multiple res
 ## Example
 
 ```JS
+import {keepKeyCommands} from "@rjson/parser"
+
 function(root, current, command, member, address, name) {
     // If 'member' is an object representing a key command, 
     // we preserve it so it can be resolved again later.

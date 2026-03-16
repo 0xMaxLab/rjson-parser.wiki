@@ -5,16 +5,18 @@ While JSON is excellent for defining raw data, complex applications often requir
 
 To transform a JSON object into a specific class, the class must first be registered in the central registry. This maps the string identifier used in your JSON to the actual class constructor in your code.
 ```JS
+import * as RichJson from "@rjson/parser"
+
 class DataModel {
     id = 0;
     timestamp = Date.now();
 }
 
 // Register a single class mapping
-addClassMapping("DataModel", DataModel);
+RichJson.addClassMapping("DataModel", DataModel);
 
 // Register multiple mappings simultaneously
-addClassMappings({
+RichJson.addClassMappings({
     "DataModel": DataModel,
     "UserProfile": UserProfile
 });
@@ -39,11 +41,13 @@ The choice between Normal and Late Apply constructors depends entirely on your d
 ## Example
 ### Before Apply
 ```JS
+import * as RichJson from "@rjson/parser"
+
 class DataClass() {
      name = undefined;
      hp = 40;
 }
-addClassMapping("DataClass", DataClass);
+RichJson.addClassMapping("DataClass", DataClass);
 
 {
     "some_object=DataClass": {

@@ -28,13 +28,15 @@ Let me give you some examples:
 > If you want to know what `$clone` does, check out this [[page|$clone]].
 
 ```JS
+import * as RichJson from "@rjson/parser"
+
 class Coord2() {
      x = 0;
      y = 0;
 		
      length_xy = function() { return sqrt(x * x + y * y); }
 }
-addClassMapping("Coord2", Coord2);
+RichJson.addClassMapping("Coord2", Coord2);
 
 {
      "some_object": {

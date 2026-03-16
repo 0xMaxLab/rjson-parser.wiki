@@ -13,20 +13,24 @@ data/
 └── metadata.json
 ```
 
-## Loading a Single File `readRichJsonFile`
-Using `readRichJsonFile`, you target a specific path. The system reads the JSON, processes any internal RichJSON commands (like `$env` or class constructors), and returns the object.
+## Loading a Single File `readFile`
+Using `readFile`, you target a specific path. The system reads the JSON, processes any internal RichJSON commands (like `$env` or class constructors), and returns the object.
 ```JS
+import * as RichJson from "@rjson/parser"
+
 // Loading metadata.json
-const metadata = readRichJsonFile("./data/metadata.json");
+const metadata = RichJson.readFile("./data/metadata.json");
 
 console.log(metadata); 
 // Output: { "version": "1.0.2", "author": "RichJsonSystem" }
 ```
 
-## Loading a Directory (Recursive) `readRichJsonDirectory`
-Using `readRichJsonDirectory`, the system maps the entire folder hierarchy. Filenames (minus extensions) become keys, and sub-folders become nested objects.
+## Loading a Directory (Recursive) `readDirectory`
+Using `readDirectory`, the system maps the entire folder hierarchy. Filenames (minus extensions) become keys, and sub-folders become nested objects.
 ```JS
-const projectData = readRichJsonDirectory("./data");
+import * as RichJson from "@rjson/parser"
+
+const projectData = RichJson.readDirectory("./data");
 
 console.log(projectData);
 ```
@@ -56,7 +60,7 @@ console.log(projectData);
 
 ## Key Behaviors to Remember
 - **Extension Stripping:** Notice how `admin.json` simply becomes the key `"admin"`. This makes accessing your data in code much cleaner (e.g., `projectData.profiles.admin`).
-- **Caching Efficiency:** If you have `fileCacheEnabled` set to `true` in your configuration, calling `readRichJsonFile("./data/metadata.json")` a second time will return the object instantly from memory without touching the hard drive.
-- **Automatic Parsing:** You don't need to manually call a "resolve" function. Both `readRichJsonFile` and `readRichJsonDirectory` run `parseRichJson` internally, so all your `$env`, `$ref`, and class mappings are already active in the returned object.
+- **Caching Efficiency:** If you have `fileCacheEnabled` set to `true` in your configuration, calling `readFile("./data/metadata.json")` a second time will return the object instantly from memory without touching the hard drive.
+- **Automatic Parsing:** You don't need to manually call a "resolve" function. Both `readFile` and `readDirectory` run `parseRichJson` internally, so all your `$env`, `$ref`, and class mappings are already active in the returned object.
 
 ### Author’s Recommendation: next read [[Helper]]
