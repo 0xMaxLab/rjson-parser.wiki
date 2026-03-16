@@ -47,7 +47,7 @@ RichJson.addEnvironmentVariable("Settings", {
 {
     "app_settings": "$env:Settings",
     "current_theme": "$env:Settings/theme",
-    "primary_threshold": "$env:Settings/thresholds/0"
+    "primary_threshold": "$env:Settings/thresholds[0]"
 }
 ```
 ### After Apply
