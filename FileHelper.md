@@ -19,7 +19,8 @@ Using `readFile`, you target a specific path. The system reads the JSON, process
 import * as RichJson from "@rjson/parser"
 
 // Loading metadata.json
-const metadata = RichJson.readFile("./data/metadata.json");
+let executeLateApplies = false; // executeLateApplies is false by default
+const metadata = RichJson.readFile("./data/metadata.json", executeLateApplies);
 
 console.log(metadata); 
 // Output: { "version": "1.0.2", "author": "RichJsonSystem" }
