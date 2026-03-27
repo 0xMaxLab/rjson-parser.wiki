@@ -8,16 +8,22 @@ Adds a standard command resolved during the initial JSON read.
 ## `addLateApply(name, func, [ignores])`
 Adds a command resolved during the **Late Applying** phase (after the initial structure is built).
 
-#### Command Function Signature
-All command functions receive the following parameters: `function(root, current, command, member, address, name)`
+<!-- obsidian -->
+<h2 data-heading="🧠 The Command Context">🧠 The Command Context</h2>
+<p>All command functions now receive a single <code>RichJsonContext</code> object. 
+This encapsulates the state of the parser at the moment the command is triggered.</p>
+<p>All command functions receive the following parameters: <code>function(parser, context)</code></p>
+<h4 data-heading="&#x60;RichJsonContext&#x60; Properties"><code>RichJsonContext</code> Properties</h4>
 
-|**Parameter**| **Description**                                    |
-|---|---|
-|`root`| The root object (e.g., the file or game object).   |
-|`current`| The object or array currently being resolved.      |
-|`member`| The current value (string/object) being processed. |
-|`address`| The internal RichJSON address path.                |
-|`name`| The name of the current member.                    |
+Property | Description
+-- | --
+root | The root object (e.g., the file or game object).
+current | The object or array currently being resolved.
+currentCommand | The name of the command currently being executed.
+currentMember | The value (string/object) currently being processed.
+currentAddress | The internal RichJSON address path string.
+currentName | The key or index name of the current member.
+
 ## 📦 Lifecycle Management
 
 Registering a module makes it available, but you must **Include** it to activate its commands.
@@ -34,13 +40,13 @@ Registering a module makes it available, but you must **Include** it to activate
 import * as RichJson from "@rjson/parser"
 // 1. Define and Register
 const myModule = new RichJsonModule("my_module")
-    .addCommand("ilog", (root, current, cmd, member) => {
-         console.log(member);
-         return member;
+    .addCommand("ilog", (parser, context) => {
+         console.log(context.currentMember);
+         return context.currentMember;
     })
-    .addLateApply("wlog", (root, current, cmd, member) => {
-         console.warn(member);
-         return member;
+    .addLateApply("wlog", (parser, context) => {
+         console.warn(context.currentMember);
+         return context.currentMember;
     });
 
 RichJson.registerModule(myModule);
