@@ -8,7 +8,7 @@ Updates the library's behavior by merging a new configuration object into the gl
 | `fileCacheEnabled`          | `boolean` | `true`      | Toggles the internal file system caching mechanism.                     |
 | `lateConstructorEnabled`    | `boolean` | `true`      | Delays object construction, read more about [[Late Applying]].          |
 |`stringInterpolationsEnabled`| `boolean` | `true`      | Toggles if string interpolations should be resolved.                    |
-| `crashOnNestedCloneEnabled` | `boolean` | `false`     | Throws an error if a clone operation is triggered within another clone. |
+| `crashOnNestedCloneEnabled` | `boolean` | `true`      | Throws an error if a clone operation is triggered within another clone. |
 ## Usage Example
 ```
 import * as RichJson from "@rjson/parser"
